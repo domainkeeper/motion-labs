@@ -4,6 +4,7 @@ import Loader from "./components/Loader";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./App.css";
+import Nav from "./components/Nav";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -90,7 +91,7 @@ export default function App() {
   }, []);
 
   return (
-    <>
+    <><Nav show={introComplete} />
       <section className={`reveal-wrap ${introComplete ? "intro-complete" : ""}`}>
         <Loader />
 
