@@ -82,6 +82,14 @@ body::-webkit-scrollbar {
   background: #111111;
 }
 
+.section-green{
+    background:#dff8eb;
+}
+
+.section-orange{
+    background:#fff1df;
+}
+
 .dummy-section {
   min-height: 100vh;
   padding: clamp(2rem, 5.6vw, 6rem);

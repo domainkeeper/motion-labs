@@ -1,10 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import Loader from "./components/Loader";
+import Nav from "./components/Nav";
+
+import Chapter1 from "./components/sections/Chapter1";
+import Chapter2 from "./components/sections/Chapter2";
+import Chapter3 from "./components/sections/Chapter3";
+import Chapter4 from "./components/sections/Chapter4";
+import Chapter5 from "./components/sections/Chapter5";
+
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
 import "./App.css";
-import Nav from "./components/Nav";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -91,39 +99,25 @@ export default function App() {
   }, []);
 
   return (
-    <><Nav show={introComplete} />
-      <section className={`reveal-wrap ${introComplete ? "intro-complete" : ""}`}>
-        <Loader />
+    <>
+    <Nav show={introComplete} />
 
-        <section className="section-reveal">
-          <div className="reveal-content">
-            <span className="section-label">01</span>
-            <h2>Motion that feels alive.</h2>
-            <p>
-              The next section reveals diagonally from the bottom-right as you
-              scroll.
-            </p>
-          </div>
-        </section>
+      <section className={`reveal-wrap ${introComplete ? "intro-complete" : ""}`}>
+          <Loader />
+
+          <Chapter1 introComplete={introComplete} />
       </section>
 
+      <main>
 
-      <main className="dummy-sections">
-        <section className="dummy-section section-light">
-          <span className="section-label">02</span>
-          <h2>Clean transitions, bold rhythm.</h2>
-          <p>
-            Keep scrolling to feel how Lenis moves through full-screen blocks.
-          </p>
-        </section>
+          <Chapter2 />
 
-        <section className="dummy-section section-red">
-          <span className="section-label">03</span>
-          <h2>Build the real content here.</h2>
-          <p>
-            Swap these sections later with your portfolio, services, or hero flow.
-          </p>
-        </section>
+          <Chapter3 />
+
+          <Chapter4 />
+
+          <Chapter5 />
+
       </main>
     </>
   );
