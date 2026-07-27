@@ -1,180 +1,227 @@
-.chapter-1{
-    position:relative;
-    width:100%;
-    height:100vh;
-    overflow:hidden;
+/* =========================
+   CHAPTER 1
+========================= */
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+.chapter-1 {
+  position: relative;
+
+  width: 100%;
+  height: 100vh;
+
+  background: #f4f1e8;
+  color: #111;
+
+  overflow: hidden;
+
+  /* Helps isolate the pinned scene */
+  isolation: isolate;
 }
 
-/* ---------------- */
-/* Huge 01 */
-/* ---------------- */
 
-.chapter-number{
+/* =========================
+   SCENE
+========================= */
 
-    position:absolute;
+.chapter1-scene {
+  position: relative;
 
-    left:50%;
-    top:48%;
+  width: 100%;
+  height: 100%;
 
-    transform:translate(-50%,-50%);
+  overflow: hidden;
 
-    font-size:clamp(20rem,42vw,38rem);
-
-    opacity:.03;
-
-    font-weight:900;
-
-    line-height:.8;
-
-    color:#000;
-
-    user-select:none;
-
-    pointer-events:none;
+  background: #f4f1e8;
 }
 
-/* ---------------- */
 
-.chapter-intro{
+/* =========================
+   CHAPTER LABEL
+========================= */
 
-    position:absolute;
-    inset:0;
+.chapter1-kicker {
+  position: absolute;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+  top: 120px;
+  left: clamp(2rem, 5vw, 6rem);
 
-    z-index:10;
-    transform-origin:center;
+  display: flex;
+  gap: 0.8rem;
+
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+
+  z-index: 20;
 }
 
-/* ---------------- */
-
-.chapter-heading{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:1.4rem;
+.chapter1-kicker span {
+  will-change: transform, opacity;
 }
 
-/* ---------------- */
 
-.chapter-title{
+/* =========================
+   COPY
+========================= */
 
-    font-size:.85rem;
+.chapter1-copy {
+  position: absolute;
 
-    letter-spacing:.55em;
+  left: clamp(2rem, 7vw, 8rem);
+  bottom: clamp(3rem, 8vh, 7rem);
 
-    font-weight:700;
+  z-index: 20;
 }
 
-/* ---------------- */
 
-.chapter-line{
+/* =========================
+   TITLE
+========================= */
 
-    width:120px;
+.chapter1-title {
+  margin: 0;
 
-    height:1px;
+  display: flex;
+  flex-direction: column;
 
-    background:#111;
+  font-size: clamp(4rem, 10vw, 10rem);
+  font-weight: 700;
 
-    transform-origin:center;
+  line-height: 0.78;
+  letter-spacing: -0.065em;
 }
 
-/* ---------------- */
+.chapter1-title span {
+  display: block;
 
-.reveal-content{
-
-    position:relative;
-
-    z-index:2;
-
-    display:flex;
-
-    flex-direction:column;
-
-    align-items:center;
-
-    text-align:center;
-
-    gap:1.5rem;
-
-    max-width:650px;
-
-    padding-inline:2rem;
+  will-change: transform, opacity;
 }
 
-.reveal-content h2{
 
-    font-size:clamp(3rem,7vw,6rem);
+/* =========================
+   DESCRIPTION
+========================= */
 
-    line-height:1.05;
+.chapter1-description {
+  margin-top: 2.5rem;
+
+  max-width: 400px;
+
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  line-height: 1.6;
+
+  will-change: transform, opacity;
 }
 
-.reveal-content p{
 
-    font-size:1rem;
+/* =========================
+   VISUAL AREA
+========================= */
 
-    opacity:.7;
+.chapter1-visual {
+  position: absolute;
 
-    max-width:500px;
+  inset: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  z-index: 5;
 }
 
-.hero-content{
+.chapter1-shape {
+  position: absolute;
 
-    position:absolute;
-    inset:0;
+  will-change: transform, opacity;
 
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-
-    opacity:0;
-
-    transform:translateY(40px);
-
-    z-index:2;
+  /*
+    Prevents some transform rendering
+    weirdness during GSAP animation.
+  */
+  backface-visibility: hidden;
 }
 
-.hero-content h2{
 
-    font-size:clamp(4rem,9vw,8rem);
+/* =========================
+   ORANGE
+========================= */
 
-    line-height:.92;
+.shape-left {
+  width: 23vw;
+  height: 75vh;
 
-    font-weight:800;
+  right: 19vw;
+  top: 12vh;
 
-    text-align:center;
-
-    color:#111;
+  background: #ff5a1f;
 }
 
-.hero-content p{
 
-    margin-top:2rem;
+/* =========================
+   YELLOW
+========================= */
 
-    max-width:560px;
+.shape-center {
+  width: clamp(220px, 28vw, 500px);
 
-    text-align:center;
+  aspect-ratio: 1;
 
-    opacity:.65;
+  right: -4vw;
+  top: 19vh;
 
-    font-size:1.05rem;
+  border-radius: 50%;
+
+  background: #ffd500;
 }
 
-.hero-title{
-    display:flex;
-    flex-direction:column;
-    gap:.15em;
+
+/* =========================
+   BLUE
+========================= */
+
+.shape-right {
+  width: 18vw;
+  height: 45vh;
+
+  right: 5vw;
+  bottom: -14vh;
+
+  background: #315cff;
 }
 
-.hero-title span{
-    display:block;
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .chapter1-kicker {
+    top: 90px;
+    left: 1.5rem;
+  }
+
+  .chapter1-copy {
+    left: 1.5rem;
+    bottom: 3rem;
+  }
+
+  .chapter1-title {
+    font-size: clamp(3.7rem, 17vw, 7rem);
+  }
+
+  .shape-left {
+    width: 45vw;
+    right: 15vw;
+  }
+
+  .shape-center {
+    width: 60vw;
+    right: -25vw;
+  }
+
+  .shape-right {
+    width: 35vw;
+  }
 }

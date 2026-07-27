@@ -1,8 +1,21 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
 html,
 body {
   width: 100%;
   min-height: 100%;
+
+  margin: 0;
+  padding: 0;
+
   overflow-x: hidden;
+
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -12,173 +25,108 @@ body::-webkit-scrollbar {
   display: none;
 }
 
+body {
+  background: #f4f1e8;
+}
+
+
+/* =========================
+   OPENING / LOADER
+========================= */
+
 .reveal-wrap {
   position: relative;
+
+  width: 100%;
   height: 100vh;
+
   overflow: hidden;
+
   background: #fa4242;
 }
 
-.reveal-wrap.intro-complete {
-  background: #f1efea;
+
+/* =========================
+   COMPLETED OPENING
+
+   Once reveal finishes, this section
+   should take ZERO document space.
+
+   Chapter 1 can begin immediately.
+========================= */
+
+.reveal-wrap.reveal-complete {
+  height: 0;
+  min-height: 0;
+
+  overflow: hidden;
 }
 
-.reveal-wrap.intro-complete .loader {
-  opacity: 0;
-  visibility: hidden;
-}
 
-.reveal-wrap.intro-complete .section-reveal {
-  clip-path: polygon(-400% 100%, 100% -400%, 100% 100%) !important;
-}
+/* =========================
+   LOADER
+========================= */
 
-.reveal-wrap.intro-complete .reveal-content {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-}
-
-.section-reveal {
+.loader {
   position: absolute;
   inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 1;
+}
+
+
+/* =========================
+   DIAGONAL REVEAL PANEL
+========================= */
+
+.reveal-panel {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
   z-index: 10;
 
-  background: #f1efea;
-  color: #fa4242;
+  background: #f4f1e8;
 
-  clip-path: polygon(100% 100%, 100% 100%, 100% 100%);
+  clip-path: polygon(
+    100% 100%,
+    100% 100%,
+    100% 100%
+  );
+
   will-change: clip-path;
 
-  overflow: hidden;
+  pointer-events: none;
 }
 
-.reveal-content {
-  min-height: 100vh;
-  padding: clamp(2rem, 5.6vw, 6rem);
 
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.25rem;
+/* =========================
+   REVEAL FINISHED
 
-  opacity: 0;
+   Panel is no longer needed.
+========================= */
+
+.reveal-wrap.reveal-complete .reveal-panel {
+  display: none;
 }
 
-.reveal-content h2 {
-  max-width: min(980px, 92vw);
-  font-size: clamp(4.75rem, 8.5vw, 9rem);
-  line-height: 0.9;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-wrap: balance;
-}
 
-.reveal-content p {
-  max-width: min(560px, 88vw);
-  font-size: clamp(1.05rem, 2vw, 1.5rem);
-  line-height: 1.45;
-}
+/* =========================
+   STORY
+========================= */
 
-.dummy-sections {
-  background: #111111;
-}
+.story {
+  position: relative;
 
-.section-green{
-    background:#dff8eb;
-}
+  width: 100%;
 
-.section-orange{
-    background:#fff1df;
-}
+  margin: 0;
+  padding: 0;
 
-.dummy-section {
-  min-height: 100vh;
-  padding: clamp(2rem, 5.6vw, 6rem);
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.25rem;
-}
-
-.dummy-section h2 {
-  max-width: min(980px, 92vw);
-  font-size: clamp(4.75rem, 8.5vw, 9rem);
-  line-height: 0.9;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-wrap: balance;
-}
-
-.dummy-section p {
-  max-width: min(560px, 88vw);
-  font-size: clamp(1.05rem, 2vw, 1.5rem);
-  line-height: 1.45;
-}
-
-.section-label {
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.section-intro {
-  background: #f1efea;
-  color: #fa4242;
-}
-
-.section-light {
-  background: #f1efea;
-  color: #161616;
-}
-
-.section-red {
-  background: #fa4242;
-  color: #f1efea;
-}
-
-@media (max-width: 1024px) {
-  .reveal-content,
-  .dummy-section {
-    padding: 4rem 2rem;
-  }
-
-  .reveal-content h2,
-  .dummy-section h2 {
-    font-size: clamp(4rem, 11vw, 7rem);
-    line-height: 0.92;
-  }
-}
-
-@media (max-width: 768px) {
-  .reveal-content,
-  .dummy-section {
-    padding: 6rem 1.25rem 4rem;
-  }
-
-  .reveal-content h2,
-  .dummy-section h2 {
-    font-size: clamp(3.25rem, 16vw, 5.75rem);
-    line-height: 0.94;
-  }
-
-  .reveal-content p,
-  .dummy-section p {
-    font-size: 1rem;
-  }
-
-  .section-label {
-    font-size: 0.78rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .reveal-content,
-  .dummy-section {
-    padding-inline: 1rem;
-  }
-
-  .reveal-content h2,
-  .dummy-section h2 {
-    font-size: clamp(2.8rem, 15vw, 4.6rem);
-  }
+  background: #f4f1e8;
 }
